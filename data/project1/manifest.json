@@ -1,0 +1,27 @@
+{
+  "snapshot_created": "2026-11-12",
+  "source_repository": "https://github.com/cvvcvccvvcvc/mo_project_1_lariocidin",
+  "source_commit": "93da79a2bc821707955b768dca3d60c4d7d0a18a",
+  "source_path": "diversity/results/tables/diversity_final_BGC_catalogue.tsv",
+  "file": "diversity_final_BGC_catalogue.tsv",
+  "sha256": "b1b3b724adef84faaf24b22ca460b10e1f44aeae7927b533389e17cdb98e3853",
+  "bytes": 513672,
+  "rows": 198,
+  "transformation": "none; byte-for-byte export of the tracked file at source_commit",
+  "initial_mag_filter": "source_genome_type == 'MAG' or genome_id.startswith('MGYG')",
+  "initial_mag_rows": 17,
+  "initial_distinct_study_values": [
+    "ERP143702",
+    "ERP170971",
+    "PRJDB9762",
+    "PRJNA291433",
+    "PRJNA344658",
+    "PRJNA390218",
+    "PRJNA476996",
+    "PRJNA488362",
+    "PRJNA678748",
+    "SRP447552"
+  ],
+  "status": "unvalidated discovery seeds; not an ecological cohort or confirmed producers",
+  "source_reproduction_limit": "The historical project 1 search still depends on unpublished external archives. This export preserves its output, not an independently reproduced search."
+}

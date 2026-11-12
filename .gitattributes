@@ -1,0 +1,2 @@
+# Empty final TSV fields are part of the unchanged project 1 snapshot.
+data/project1/*.tsv -whitespace
