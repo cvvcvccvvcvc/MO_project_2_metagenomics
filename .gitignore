@@ -4,6 +4,11 @@
 .venv/
 __pycache__/
 *.pyc
-data/raw/
-data/interim/
+# Public, version-pinned MFD downloads; config/sources.tsv records URLs and hashes.
+data/03_cohort_selection/sources/long_read_samples.tsv
+data/03_cohort_selection/sources/mag_catalogue.tsv
+data/03_cohort_selection/sources/short_read_samples.tsv
+data/03_cohort_selection/sources/library_to_sample.csv
+data/03_cohort_selection/sources/community_profiles.tar.gz
+*.part
 logs/

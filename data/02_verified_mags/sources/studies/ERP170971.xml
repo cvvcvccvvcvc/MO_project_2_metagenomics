@@ -1,0 +1,49 @@
+<PROJECT_SET>
+<PROJECT accession="PRJEB87781" alias="410b4726-58f7-4df9-96fe-31632e3028de" center_name="EMBL-EBI">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJEB87781</PRIMARY_ID>
+    <SECONDARY_ID>ERP170971</SECONDARY_ID>
+    <SUBMITTER_ID namespace="EMBL-EBI">410b4726-58f7-4df9-96fe-31632e3028de</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>null</NAME>
+  <TITLE>AllTheBacteria release 0.2 set 2</TITLE>
+  <DESCRIPTION>Set 2 of 13 sets of assemblies comprising release 0.2 of AllTheBacteria. These genomes were assembled and characterised using a standardised approach as a part of the 1,271,428 bacterial sequencing read runs that were retrieved from the European Nucleotide Archive (ENA) in May 2023 (https://doi.org/10.1101/2024.03.08.584059)</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT/>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMISSION</DB>
+        <ID>ERA31280419</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB87781&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB87781&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2025-05-18</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2025-05-18</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

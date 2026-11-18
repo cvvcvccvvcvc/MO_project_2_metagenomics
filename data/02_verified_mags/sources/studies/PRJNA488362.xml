@@ -1,0 +1,59 @@
+<PROJECT_SET>
+<PROJECT accession="PRJNA488362" alias="PRJNA488362" center_name="Madurai Kamaraj University" broker_name="NCBI">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJNA488362</PRIMARY_ID>
+    <SECONDARY_ID>SRP165268</SECONDARY_ID>
+    <SUBMITTER_ID namespace="Madurai Kamaraj University">PRJNA488362</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>Bacillus flexus, Bacillus licheniformis, Oceanobacillus picturae</NAME>
+  <TITLE>Marine macroalgae associated bacteria Genome sequencing and assembly</TITLE>
+  <DESCRIPTION>Isolation of marine macroalgae associated bacteria for bioactive compounds discovery</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT>
+      <LOCUS_TAG_PREFIX>D1859</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>D1862</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>D1864</LOCUS_TAG_PREFIX>
+    </SEQUENCING_PROJECT>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA488362&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA488362&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-REFSEQ</TAG>
+      <VALUE>N</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>PROJECT-ID</TAG>
+      <VALUE>488362</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>NCBI-PROJECT-TYPE</TAG>
+      <VALUE>SUBMISSION</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2018-08-31</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2023-05-19</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

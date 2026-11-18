@@ -1,0 +1,68 @@
+<PROJECT_SET>
+<PROJECT accession="PRJNA678748" alias="PRJNA678748" center_name="University of Strathclyde" broker_name="NCBI">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJNA678748</PRIMARY_ID>
+    <SUBMITTER_ID namespace="University of Strathclyde">PRJNA678748</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <TITLE>Whole-genome sequencing of Pseudonocardia spp. isolated from the deep Southern Ocean Genome sequencing and assembly</TITLE>
+  <DESCRIPTION>Whole-genome sequencing of Pseudonocardia spp. isolated from the deep Southern Ocean Genome sequencing and assembly</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT>
+      <LOCUS_TAG_PREFIX>I4I73</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I77</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I78</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I79</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I81</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I82</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4I84</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>I4J48</LOCUS_TAG_PREFIX>
+    </SEQUENCING_PROJECT>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>PUBMED</DB>
+        <ID>34582326</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA678748&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA678748&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-REFSEQ</TAG>
+      <VALUE>N</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>PROJECT-ID</TAG>
+      <VALUE>678748</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>NCBI-PROJECT-TYPE</TAG>
+      <VALUE>SUBMISSION</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2021-06-16</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2023-05-19</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

@@ -1,0 +1,2 @@
+run_accession	study_accession	secondary_study_accession	sample_accession	secondary_sample_accession	library_name	library_strategy	library_source	library_layout	instrument_platform	read_count	base_count	fastq_ftp	fastq_md5	fastq_bytes
+SRR8039989	PRJNA488362	SRP165268	SAMN09932323	SRS3925574	7E	WGS	GENOMIC	PAIRED	ILLUMINA	6368973	1896742518	ftp.sra.ebi.ac.uk/vol1/fastq/SRR803/009/SRR8039989/SRR8039989_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR803/009/SRR8039989/SRR8039989_2.fastq.gz	1435fb24c0ba5cfeec9495b29f884cf3;d8411f9a53731c083c33e1c0b561831e	599748677;602618908

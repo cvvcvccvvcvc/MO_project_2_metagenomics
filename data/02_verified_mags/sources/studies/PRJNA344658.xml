@@ -1,0 +1,74 @@
+<PROJECT_SET>
+<PROJECT accession="PRJNA344658" alias="PRJNA344658" center_name="Scripps Institution of Oceanography, UCSD" broker_name="NCBI">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJNA344658</PRIMARY_ID>
+    <SUBMITTER_ID namespace="Scripps Institution of Oceanography, UCSD">PRJNA344658</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <TITLE>Rare Marine Actinomycetes Genome sequencing and assembly</TITLE>
+  <DESCRIPTION>Whole genome sequencing of rare marine actinomycetes isolated from marine sediments or other marine sources. Whole genome sequencing and genome mining for secondary metabolite pathways of these understudied or "rare" genera.</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT>
+      <LOCUS_TAG_PREFIX>BJF77</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF78</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF79</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF80</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF81</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF82</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF83</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF84</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF85</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF86</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF87</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF88</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF89</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>BJF90</LOCUS_TAG_PREFIX>
+    </SEQUENCING_PROJECT>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>PUBMED</DB>
+        <ID>27902408</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA344658&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA344658&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-REFSEQ</TAG>
+      <VALUE>N</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>PROJECT-ID</TAG>
+      <VALUE>344658</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>NCBI-PROJECT-TYPE</TAG>
+      <VALUE>SUBMISSION</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2016-09-29</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2023-05-19</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

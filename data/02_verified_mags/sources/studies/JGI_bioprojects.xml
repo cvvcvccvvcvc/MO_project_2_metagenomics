@@ -1,0 +1,112 @@
+<?xml version="1.0" ?>
+<RecordSet><DocumentSummary uid="539696">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA539696" archive="NCBI" id="539696"/>
+            <CenterID center="DOE Joint Genome Institute" id="1192298"/>
+        </ProjectID>
+        <ProjectDescr>
+            <Name>soil metagenome</Name>
+            <Title>Soil microbial communities from experimental microcosm in Duke University, North Carolina, United States - YC metagenome</Title>
+            <Description>Soil microbial communities from experimental microcosm in Duke University, North Carolina, United States</Description>
+            <ExternalLink label="JGI Genome Portal">
+                <URL>http://genome.jgi-psf.org/lookup?keyName=jgiProjectId&amp;keyValue=1192298&amp;app=Info</URL>
+            </ExternalLink>
+            <ExternalLink label="GOLD">
+                <URL>https://gold.jgi.doe.gov/project?id=Gp0325880</URL>
+            </ExternalLink>
+            <Relevance>
+                <Environmental>Comparative Analysis</Environmental>
+            </Relevance>
+            <LocusTagPrefix biosample_id="SAMN11532791">FCE15</LocusTagPrefix>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eEnvironment">
+                    <Organism species="410658" taxID="410658">
+                        <OrganismName>soil metagenome</OrganismName>
+                        <Supergroup>eOther</Supergroup>
+                    </Organism>
+                </Target>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eSequence"/>
+                </Objectives>
+                <IntendedDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </IntendedDataTypeSet>
+                <ProjectDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission last_update="2019-04-25" submission_id="SUB5535448" submitted="2019-04-25">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization org_id="37" role="owner" type="institute" url="http://jgi.doe.gov/">
+                <Name abbr="JGI">DOE Joint Genome Institute</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Access>public</Access>
+        </Description>
+        <Action action_id="SUB5535448-1192298"/>
+    </Submission>
+</DocumentSummary>
+
+<DocumentSummary uid="620644">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA620644" archive="NCBI" id="620644"/>
+            <CenterID center="DOE Joint Genome Institute" id="1243086"/>
+        </ProjectID>
+        <ProjectDescr>
+            <Name>soil metagenome</Name>
+            <Title>Soil fungal communities from native Pine forests in California, United States - CAM_2 metagenome</Title>
+            <Description>Soil fungal communities from native Pine forests in California, United States</Description>
+            <ExternalLink label="JGI Genome Portal">
+                <URL>http://genome.jgi-psf.org/lookup?keyName=jgiProjectId&amp;keyValue=1243086&amp;app=Info</URL>
+            </ExternalLink>
+            <ExternalLink label="GOLD">
+                <URL>https://gold.jgi.doe.gov/project?id=Gp0404265</URL>
+            </ExternalLink>
+            <Relevance>
+                <Environmental>Comparative Analysis</Environmental>
+            </Relevance>
+            <LocusTagPrefix biosample_id="SAMN14510975">HD020</LocusTagPrefix>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eEnvironment">
+                    <Organism species="410658" taxID="410658">
+                        <OrganismName>soil metagenome</OrganismName>
+                        <Supergroup>eOther</Supergroup>
+                    </Organism>
+                </Target>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eSequence"/>
+                </Objectives>
+                <IntendedDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </IntendedDataTypeSet>
+                <ProjectDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission last_update="2020-03-31" submission_id="SUB7221457" submitted="2020-03-31">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization org_id="37" role="owner" type="institute" url="http://jgi.doe.gov/">
+                <Name abbr="JGI">DOE Joint Genome Institute</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Access>public</Access>
+        </Description>
+        <Action action_id="SUB7221457-1243086"/>
+    </Submission>
+</DocumentSummary>
+
+</RecordSet>

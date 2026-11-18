@@ -1,0 +1,68 @@
+<PROJECT_SET>
+<PROJECT accession="PRJDB9762" alias="PRJDB9762" center_name="Computational Bioscience Research Center, King Abdullah University of Science and Technology" broker_name="DDBJ">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJDB9762</PRIMARY_ID>
+    <SECONDARY_ID>DRP007055</SECONDARY_ID>
+    <SUBMITTER_ID namespace="Computational Bioscience Research Center, King Abdullah University of Science and Technology">PRJDB9762</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>Bacillus paralicheniformis</NAME>
+  <TITLE>Exploration of the cellulase-producing microbes in the Red Sea</TITLE>
+  <DESCRIPTION>Cellulolytic microorganisms are considered a key player in the degradation of plant biomass in various environments. These microorganisms can be isolated from various environments, such as soils, the insect gut, the mammalian rumen and oceans. The Red Sea exhibits a unique environment in terms of presenting a high seawater temperature, high salinity, low nutrient levels and high biodiversity. However, there is little information regarding cellulase genes in the Red Sea environment. This study aimed to examine whether the Red Sea may be a resource for the bioprospecting of microbial cellulases by isolating and characterizing cellulase-producing microorganisms from the Red Sea environment</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT>
+      <LOCUS_TAG_PREFIX>KI219</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>KI220</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>KI223</LOCUS_TAG_PREFIX>
+    </SEQUENCING_PROJECT>
+    <ORGANISM>
+      <TAXON_ID>1648923</TAXON_ID>
+      <SCIENTIFIC_NAME>Bacillus paralicheniformis</SCIENTIFIC_NAME>
+    </ORGANISM>
+  </SUBMISSION_PROJECT>
+  <RELATED_PROJECTS>
+    <RELATED_PROJECT>
+      <PARENT_PROJECT accession="PRJNA302334"/>
+    </RELATED_PROJECT>
+  </RELATED_PROJECTS>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJDB9762&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJDB9762&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-REFSEQ</TAG>
+      <VALUE>N</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>PROJECT-ID</TAG>
+      <VALUE>714302</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>NCBI-PROJECT-TYPE</TAG>
+      <VALUE>SUBMISSION</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2021-03-17</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2026-07-11</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

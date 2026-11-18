@@ -1,0 +1,2 @@
+run_accession	study_accession	secondary_study_accession	sample_accession	secondary_sample_accession	library_name	library_strategy	library_source	library_layout	instrument_platform	read_count	base_count	fastq_ftp	fastq_md5	fastq_bytes
+ERR2221106	PRJEB23845	ERP105624	SAMEA2247663	ERS370073	DN316166E:B9	WGS	GENOMIC	PAIRED	ILLUMINA	2001854	400370800	ftp.sra.ebi.ac.uk/vol1/fastq/ERR222/006/ERR2221106/ERR2221106_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/ERR222/006/ERR2221106/ERR2221106_2.fastq.gz	cdf9f21d8be8e53984287c45be6d393f;5a6c5f8b379ada620360d95546e2f77f	172941694;180226266

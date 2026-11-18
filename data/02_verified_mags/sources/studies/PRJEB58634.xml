@@ -1,0 +1,55 @@
+<PROJECT_SET>
+<PROJECT accession="PRJEB58634" alias="92048460-fa5a-4f96-8858-3aaf9c34168d" center_name="Center for Microbial Communities">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJEB58634</PRIMARY_ID>
+    <SECONDARY_ID>ERP143702</SECONDARY_ID>
+    <SUBMITTER_ID namespace="Center for Microbial Communities">92048460-fa5a-4f96-8858-3aaf9c34168d</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>MFD-LR MAGs — long-read metagenome assembled genomes from the Microflora Danica sequencing project</NAME>
+  <TITLE>MFD-LR MAGs — long-read metagenome assembled genomes from the Microflora Danica sequencing project</TITLE>
+  <DESCRIPTION>Long-read Nanopore metagenomic sequencing of environmental samples from Denmark. Part of the Microflora Danica project. For more information, see https://github.com/Serka-M/MFD-LR.</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT/>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>PUBMED</DB>
+        <ID>40707831</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMISSION</DB>
+        <ID>ERA19584553</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB58634&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB58634&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2024-12-25</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2025-08-27</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

@@ -1,0 +1,65 @@
+<PROJECT_SET>
+<PROJECT accession="PRJNA476996" alias="PRJNA476996" center_name="Chicago Botanic Garden" broker_name="NCBI">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJNA476996</PRIMARY_ID>
+    <SECONDARY_ID>SRP151109</SECONDARY_ID>
+    <SUBMITTER_ID namespace="Chicago Botanic Garden">PRJNA476996</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>algae metagenome</NAME>
+  <TITLE>Psammoneis japonica and associated bacterium genome sequencing</TITLE>
+  <DESCRIPTION>Illumina and PacBio sequencing of Psammoneis japonica culture. Sequencing data used for assembly of Psammoneis genome and genomes of co-cultured bacterial species.</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT>
+      <LOCUS_TAG_PREFIX>DTX32</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>DTX65</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>DTX66</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>DTX67</LOCUS_TAG_PREFIX>
+      <LOCUS_TAG_PREFIX>MNA</LOCUS_TAG_PREFIX>
+    </SEQUENCING_PROJECT>
+    <ORGANISM>
+      <TAXON_ID>1300146</TAXON_ID>
+      <SCIENTIFIC_NAME>algae metagenome</SCIENTIFIC_NAME>
+    </ORGANISM>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA476996&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA476996&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-REFSEQ</TAG>
+      <VALUE>N</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>PROJECT-ID</TAG>
+      <VALUE>476996</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>NCBI-PROJECT-TYPE</TAG>
+      <VALUE>SUBMISSION</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2019-07-02</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2023-05-19</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

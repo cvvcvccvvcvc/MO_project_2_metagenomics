@@ -1,0 +1,4 @@
+field_sample	project_id	sample_type	habitat	latitude	longitude	seed_genome_ids	biosamples	run_accessions	profile_present	bgc_status	exclusion_reason
+MFD00996	P08_1	Soil	Atlantic salt meadows	56.53182	10.40859	MGYG000496786	SAMN39865792	SRR27943506	no	not_tested	No published community-profile column
+MFD02169	P08_1	Soil	Calcareous grassland	55.44989	10.01452	MGYG000494716	SAMN39866936	SRR28002638	no	not_tested	No published community-profile column
+MFD05612	P08_1	Soil	Bog woodland	55.55918	9.17969	MGYG000496660	SAMN39869936	SRR28024163	no	not_tested	No published community-profile column
