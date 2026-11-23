@@ -6,7 +6,8 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=32G
-#SBATCH --time=2-00:00:00
+#SBATCH --time=4-00:00:00
+#SBATCH --requeue
 
 set -euo pipefail
 

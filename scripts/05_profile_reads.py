@@ -1,12 +1,11 @@
 """Profile the frozen cohort against four BGCs. Resume from completed run records."""
 
 import argparse
-from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict, deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import fcntl
 import hashlib
 import json
-from itertools import islice
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,6 +23,9 @@ GIB = 1024 ** 3
 # curl may return 18 (partial transfer) without retrying. Each invocation
 # recalculates the offset from the partial file.
 RETRYABLE_CURL_CODES = {5, 6, 7, 18, 22, 28, 35, 52, 55, 56, 92}
+DOWNLOAD_RETRIES = 12
+FIRST_RETRY_DELAY = 30
+MAX_RETRY_DELAY = 4 * 60 * 60
 
 
 def fastq_path(folder, spec):
@@ -40,17 +42,18 @@ def checked_fastq(spec, folder):
                '--connect-timeout', '20', '--speed-limit', '10240', '--speed-time', '120',
                '--continue-at', '-', '--output', temporary, spec['url']]
     expected = int(spec['bytes'])
-    for attempt in range(6):
+    for attempt in range(DOWNLOAD_RETRIES + 1):
         if temporary.exists() and temporary.stat().st_size == expected:
             break
         result = subprocess.run(command)
         if result.returncode == 0:
             break
-        if result.returncode not in RETRYABLE_CURL_CODES or attempt == 5:
+        if result.returncode not in RETRYABLE_CURL_CODES or attempt == DOWNLOAD_RETRIES:
             result.check_returncode()
-        print(f'{path.name}: curl exit {result.returncode}; resuming (retry {attempt + 1}/5)',
-              flush=True)
-        time.sleep(2 ** attempt)
+        delay = min(FIRST_RETRY_DELAY * 2 ** attempt, MAX_RETRY_DELAY)
+        print(f'{path.name}: curl exit {result.returncode}; retry '
+              f'{attempt + 1}/{DOWNLOAD_RETRIES} in {delay} s', flush=True)
+        time.sleep(delay)
     verify_fastq(temporary, spec)
     temporary.replace(path)
     return path
@@ -121,23 +124,56 @@ def quantify(bam, features):
     return counts
 
 
-def check_batch_space(scratch, batch, budget, reserve):
-    existing = {p: p.stat().st_size for p in scratch.rglob('*') if p.is_file()}
-    # Reserve space for alignment, sorting, and metrics alongside each pair.
-    additional = len(batch) * GIB
-    for run, files in batch:
+def admission_error(scratch, candidates, budget, reserve):
+    # Another worker can finish and remove its files while space is measured.
+    existing = {}
+    for path in scratch.rglob('*'):
+        try:
+            if path.is_file():
+                existing[path] = path.stat().st_size
+        except FileNotFoundError:
+            continue
+    additional = len(candidates) * GIB
+    for run, files in candidates:
         for spec in files:
             path = fastq_path(scratch / run, spec)
             partial = existing.get(path.with_suffix('.gz.part'), 0)
             additional += max(0, int(spec['bytes']) - max(existing.get(path, 0), partial))
     total = sum(existing.values()) + additional
     if budget is not None and total > budget:
-        raise SystemExit(f'Batch needs {total / GIB:.2f} GiB in {scratch}, cap is {budget / GIB:.2f} GiB. '
-                         'Review space and resume.')
+        return f'Planned scratch use is {total / GIB:.2f} GiB; cap is {budget / GIB:.2f} GiB.'
     free = shutil.disk_usage(scratch.parent).free
-    require(free >= additional + reserve,
-            f'Free on filesystem: {free / GIB:.2f} GiB; next batch plus reserve '
-            f'requires {(additional + reserve) / GIB:.2f} GiB. Review space and resume.')
+    if free < additional + reserve:
+        return (f'Free on filesystem: {free / GIB:.2f} GiB; current and new runs plus reserve '
+                f'require {(additional + reserve) / GIB:.2f} GiB.')
+    return None
+
+
+def process_queue(pending, process, jobs, scratch, budget, reserve):
+    """Admit another run as soon as a worker and space are available."""
+    pending = deque(pending)
+    active = {}
+    failed = []
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or active:
+            while pending and len(active) < jobs:
+                candidate = pending[0]
+                problem = admission_error(scratch, [*active.values(), candidate], budget, reserve)
+                if problem:
+                    require(active, problem + ' Review space and resume.')
+                    break
+                pending.popleft()
+                active[pool.submit(process, candidate)] = candidate
+                print(f'Started {candidate[0]} ({len(active)} running, {len(pending)} queued).', flush=True)
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in done:
+                active.pop(future)
+                if failure := future.result():
+                    run, error = failure
+                    print(f'FAILED {run}: {error}', flush=True)
+                    failed.append(run)
+    require(not failed, f'Unfinished after processing all other runs: {", ".join(failed)}. '
+            'Resume from the same work directory.')
 
 
 def profile(run, files, work, index, features, signature, threads):
@@ -245,16 +281,7 @@ def main():
             if leftover.exists():
                 shutil.rmtree(leftover)
         print(f'{len(pending)} runs pending; {len(files) - len(pending)} already completed.', flush=True)
-        queue = iter(pending)
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            while batch := list(islice(queue, args.jobs)):
-                check_batch_space(scratch, batch, budget, args.min_free_gib * GIB)
-                print(f'Starting {len(batch)} runs: {", ".join(run for run, _ in batch)}', flush=True)
-                failures = [result for result in pool.map(process, batch) if result]
-                for run, error in failures:
-                    print(f'FAILED {run}: {error}', flush=True)
-                require(not failures, 'At least one run failed. Fix the error and resume from the same work directory.')
-
+        process_queue(pending, process, args.jobs, scratch, budget, args.min_free_gib * GIB)
 
 
 if __name__ == '__main__':
