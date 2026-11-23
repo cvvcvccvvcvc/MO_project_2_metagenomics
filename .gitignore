@@ -12,3 +12,5 @@ data/03_cohort_selection/sources/library_to_sample.csv
 data/03_cohort_selection/sources/community_profiles.tar.gz
 *.part
 logs/
+
+/results/bgc_profiling/partial/
