@@ -1,0 +1,13 @@
+{
+  "source_project1_commit": "0ca39c0ce77d4a529b32376d731e22e6d9a54df9",
+  "context_directory": "diversity/data/processed/discovery/contexts",
+  "coordinate_system": "0-based half-open, contig orientation",
+  "read_metadata_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1071982&result=read_run&fields=run_accession,sample_accession,library_strategy,library_source,library_layout,instrument_platform,fastq_ftp,fastq_bytes,fastq_md5,base_count",
+  "read_metadata_sha256": "399acaf958c7bf0376ba719211fbd64d5a9a8e2f6f880aca0e6415d36688d0c7",
+  "files": {
+    "fastq_manifest.tsv": "2d1d120f202a4264585a6b5e4d1992e440335c47493d56ce2242ba6affb2751f",
+    "reference_genes.tsv": "2775b8e6caebac88538292c0e21a24194b85c94a1f37cbf374944830805df767",
+    "reference_sources.tsv": "bd248315c90af60fefd09eeedd951feb307d4c807ba797d28d408ce5b62ea99c",
+    "references.fna": "e80711df7e0fdb942c85c86587c2efd9946065b66ddbc9b3e34fa4c5fd4239bc"
+  }
+}
