@@ -10,6 +10,7 @@ from itertools import islice
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 from common import ROOT, read_table, require, sha256
 
@@ -19,23 +20,39 @@ ALIGNMENT = ['--very-sensitive', '--no-unal']
 MIN_MAPQ = 20
 # Unmapped, secondary and supplementary records are excluded from read counts.
 EXCLUDE_FLAGS = 4 | 256 | 2048
+GIB = 1024 ** 3
+# curl may return 18 (partial transfer) without retrying. Each invocation
+# recalculates the offset from the partial file.
+RETRYABLE_CURL_CODES = {5, 6, 7, 18, 22, 28, 35, 52, 55, 56, 92}
+
+
+def fastq_path(folder, spec):
+    return folder / f'{spec["run"]}_{spec["mate"]}.fastq.gz'
 
 
 def checked_fastq(spec, folder):
-    path = folder / f'{spec["run"]}_{spec["mate"]}.fastq.gz'
-    if not path.exists():
-        temporary = path.with_suffix('.gz.part')
-        if not temporary.exists() or temporary.stat().st_size != int(spec['bytes']):
-            subprocess.run(
-                ['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '3',
-                 '--connect-timeout', '20', '--speed-limit', '10240', '--speed-time', '120',
-                 '--continue-at', '-', '--output', temporary, spec['url']],
-                check=True,
-            )
-        verify_fastq(temporary, spec)
-        temporary.replace(path)
-    else:
+    path = fastq_path(folder, spec)
+    if path.exists():
         verify_fastq(path, spec)
+        return path
+    temporary = path.with_suffix('.gz.part')
+    command = ['curl', '--fail', '--silent', '--show-error', '--location',
+               '--connect-timeout', '20', '--speed-limit', '10240', '--speed-time', '120',
+               '--continue-at', '-', '--output', temporary, spec['url']]
+    expected = int(spec['bytes'])
+    for attempt in range(6):
+        if temporary.exists() and temporary.stat().st_size == expected:
+            break
+        result = subprocess.run(command)
+        if result.returncode == 0:
+            break
+        if result.returncode not in RETRYABLE_CURL_CODES or attempt == 5:
+            result.check_returncode()
+        print(f'{path.name}: curl exit {result.returncode}; resuming (retry {attempt + 1}/5)',
+              flush=True)
+        time.sleep(2 ** attempt)
+    verify_fastq(temporary, spec)
+    temporary.replace(path)
     return path
 
 
@@ -104,12 +121,27 @@ def quantify(bam, features):
     return counts
 
 
+def check_batch_space(scratch, batch, budget, reserve):
+    existing = {p: p.stat().st_size for p in scratch.rglob('*') if p.is_file()}
+    # Reserve space for alignment, sorting, and metrics alongside each pair.
+    additional = len(batch) * GIB
+    for run, files in batch:
+        for spec in files:
+            path = fastq_path(scratch / run, spec)
+            partial = existing.get(path.with_suffix('.gz.part'), 0)
+            additional += max(0, int(spec['bytes']) - max(existing.get(path, 0), partial))
+    total = sum(existing.values()) + additional
+    if budget is not None and total > budget:
+        raise SystemExit(f'Batch needs {total / GIB:.2f} GiB in {scratch}, cap is {budget / GIB:.2f} GiB. '
+                         'Review space and resume.')
+    free = shutil.disk_usage(scratch.parent).free
+    require(free >= additional + reserve,
+            f'Free on filesystem: {free / GIB:.2f} GiB; next batch plus reserve '
+            f'requires {(additional + reserve) / GIB:.2f} GiB. Review space and resume.')
+
+
 def profile(run, files, work, index, features, signature, threads):
     destination = work / 'runs' / f'{run}.json'
-    if destination.exists():
-        if json.loads(destination.read_text())['signature'] != signature:
-            raise ValueError(f'{run}: previous result used other inputs or options; choose a new --work-dir')
-        return
     folder = work / 'scratch' / run
     folder.mkdir(parents=True, exist_ok=True)
     mates = [checked_fastq(spec, folder) for spec in files]
@@ -147,9 +179,16 @@ def main():
     parser.add_argument('--work-dir', type=Path, default=ROOT / '.local/profiling')
     parser.add_argument('--jobs', type=int, default=1, help='Maximum simultaneous runs and FASTQ pairs on disk')
     parser.add_argument('--threads', type=int, default=2, help='Threads per tool, per run')
+    parser.add_argument('--scratch-budget-gib', type=int,
+                        help='Cap for FASTQ staging and temporary alignment data')
+    parser.add_argument('--min-free-gib', type=int, default=0,
+                        help='Minimum filesystem free space outside the allowance for a batch')
     parser.add_argument('--sample', action='append', help='Process selected field sample(s); default is the full cohort')
     args = parser.parse_args()
     require(args.jobs > 0 and args.threads > 0, '--jobs and --threads must be positive')
+    require(args.min_free_gib >= 0 and (args.scratch_budget_gib is None or args.scratch_budget_gib > 0),
+            'Scratch budget must be positive and free-space reserve must be nonnegative')
+    budget = args.scratch_budget_gib * GIB if args.scratch_budget_gib is not None else None
     files, features = defaultdict(list), defaultdict(list)
     for row in read_table(INPUTS / 'fastq_manifest.tsv'):
         files[row['run']].append(row)
@@ -191,9 +230,26 @@ def main():
             except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
                 return run, str(exc)
             return None
-        queue = iter(files.items())
+        scratch = work / 'scratch'
+        pending = []
+        for run, items in files.items():
+            path = work / 'runs' / f'{run}.json'
+            if not path.exists():
+                pending.append((run, items))
+                continue
+            record = json.loads(path.read_text())
+            require(record['signature'] == signature and record['run'] == run
+                    and record['field_sample'] == items[0]['field_sample'] and record['clean_reads'] > 0,
+                    f'Incompatible completed run record: {path}')
+            leftover = scratch / run
+            if leftover.exists():
+                shutil.rmtree(leftover)
+        print(f'{len(pending)} runs pending; {len(files) - len(pending)} already completed.', flush=True)
+        queue = iter(pending)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             while batch := list(islice(queue, args.jobs)):
+                check_batch_space(scratch, batch, budget, args.min_free_gib * GIB)
+                print(f'Starting {len(batch)} runs: {", ".join(run for run, _ in batch)}', flush=True)
                 failures = [result for result in pool.map(process, batch) if result]
                 for run, error in failures:
                     print(f'FAILED {run}: {error}', flush=True)
