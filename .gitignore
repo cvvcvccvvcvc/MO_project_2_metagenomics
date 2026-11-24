@@ -14,3 +14,5 @@ data/03_cohort_selection/sources/community_profiles.tar.gz
 logs/
 
 /results/bgc_profiling/partial/
+
+/results/contig_search/
