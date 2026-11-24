@@ -36,6 +36,24 @@
 
 Для повторного импорта из исходных контекстов или отчёта ENA используйте `python3 scripts/04_prepare_profiling.py --help`. Ссылка на отчёт и хеши снимка записаны в [manifest.json](../data/04_bgc_profiling/manifest.json).
 
+## Доступ к Slurm
+
+ITMO CT использует шлюз `ctlab.itmo.ru` и контроллер `sphinx`. Задайте `ITMO_USER` и `ITMO_SSH_KEY` локально из разрешённой конфигурации доступа. Храните логин и ключ вне репозитория.
+
+```bash
+ssh -t -i "$ITMO_SSH_KEY" -o IdentitiesOnly=yes "$ITMO_USER@ctlab.itmo.ru" ssh sphinx
+```
+
+На `sphinx` проверяйте очередь и отправляйте задания через `sbatch`. Расчёты идут на вычислительных узлах в разделе `main` с QoS `normal`.
+
+```bash
+squeue -u "$USER"
+sinfo -p main -N
+sacctmgr -nP show qos normal format=Name,MaxTRESPU,MaxJobsPU,MaxSubmitJobsPU
+```
+
+Домашний каталог — `/nfs/home/$USER`, рабочий диск — `/mnt/tank/scratch/$USER`. Храните окружения, временные файлы и результаты проекта на scratch. Планируйте общий бюджет **250 ГБ** на оба каталога и сверяйте фактическую квоту перед запуском. `df` показывает свободное место всего тома. При выборе узла проверьте видимость scratch из короткого задания Slurm.
+
 ## Картирование и отчёт
 
 Локальный запуск из [README](../README.md) выполняет этапы 5–6 через `run.py`. Для сводки уже готового кеша запустите `python3 scripts/run.py --from-stage 6`.
