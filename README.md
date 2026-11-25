@@ -17,11 +17,12 @@ micromamba run -n mo-metagenomics python scripts/run.py --help
 | 4–6. Картирование коротких чтений | Эталоны, координаты генов и [манифест FASTQ](data/04_bgc_profiling/fastq_manifest.tsv) входят в Git. Этап 4 проверяет снимок. Этап 5 сам скачивает пары FASTQ из ENA, проверяет размер и MD5 и освобождает место по мере обработки. Полный объём загрузки 771 ГБ. | `results/bgc_profiling/` |
 | 7. Нуклеотидный поиск в сборках | Те же эталоны и [15 записей ENA](data/07_contig_search/ena_assemblies.tsv) входят в Git. Скрипт связывает записи с полевыми пробами и скачивает исходные FASTA из ENA по одной, проверяя размер и MD5. Полный объём загрузки 12,13 ГБ. | `results/contig_search/` |
 | 8. HMM-поиск по сборкам | Те же FASTA и [снимок моделей и прекурсоров](data/08_hmm_search/manifest.json) из проекта 1. Скрипт проверяет контрольные суммы и при необходимости скачивает сборки из ENA. | `results/hmm_search/` |
+| 9. Сравнение сообществ | Завершённые результаты картирования и опубликованные счётчики родов, которые скрипт читает из закреплённого архива атласа. | `results/community_comparison/` |
 
 Для полного запуска используйте:
 
 ```bash
-micromamba run -n mo-metagenomics python scripts/run.py --through 8 \
+micromamba run -n mo-metagenomics python scripts/run.py --through 9 \
   --scratch-budget-gib 48 --min-free-gib 15
 ```
 
@@ -44,6 +45,14 @@ micromamba run -n mo-metagenomics python scripts/run.py --from-stage 8 --jobs 4
 ```
 
 Опциональный параметр `--nucleotide-measurements` принимает `measurements.tsv` из этапа 7 для сравнения по координатам. Сводки этапа 8 — `cyclases.tsv`, `samples.tsv`, `habitats.tsv` и `methods.json`. [Запуск HMM на Slurm](docs/workflow.md#hmm-поиск-по-сборкам).
+
+Финальное сравнение сообществ можно воспроизвести по сохранённому картированию без FASTQ:
+
+```bash
+micromamba run -n mo-metagenomics python scripts/run.py --from-stage 9
+```
+
+Результаты — `comparison.tsv`, `salt_pairs.tsv` и `community_pcoa.pdf`. [Методы и форматы](docs/workflow.md#сравнение-сообществ).
 
 ## Поиск в своих сборках
 

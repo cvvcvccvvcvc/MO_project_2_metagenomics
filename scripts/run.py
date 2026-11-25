@@ -17,7 +17,8 @@ STAGES = dict(enumerate(('Select candidate MAGs', 'Verify MAG provenance',
                          'Build the field-sample cohort', 'Verify frozen profiling inputs',
                          'Map short reads', 'Report short-read detection',
                          'Search and report nucleotide matches in assemblies',
-                         'Search cyclase HMM profiles and evaluate gene neighborhoods'), start=1))
+                         'Search cyclase HMM profiles and evaluate gene neighborhoods',
+                         'Compare focal microbiomes with their habitat background'), start=1))
 
 
 def python_stage(script, *args):
@@ -67,6 +68,8 @@ def main():
         parser.error('--sample requires selecting one analysis branch')
     if args.sample and first <= 5 < last and not args.partial:
         parser.error('Use --partial to report a subset of short-read samples')
+    if 9 in stages and (args.sample or args.partial or args.assemblies or args.references):
+        parser.error('Stage 9 uses the complete published profiling cohort.')
     if args.jobs < 1 or args.threads < 1 or args.min_free_gib < 0:
         parser.error('Jobs and threads must be positive and free-space reserve nonnegative')
     if args.scratch_budget_gib is not None and args.scratch_budget_gib < 1:
@@ -75,7 +78,7 @@ def main():
     tools = set()
     if 5 in stages:
         tools.update(('fastp', 'bowtie2', 'bowtie2-build', 'samtools', 'curl'))
-    if 6 in stages or 7 in stages:
+    if any(step in stages for step in (6, 7, 9)):
         tools.add('Rscript')
     if 7 in stages:
         tools.update(('blastn', 'makeblastdb', 'gzip'))
@@ -86,7 +89,7 @@ def main():
         require(find_spec('Bio') is not None, 'Stage 8 requires Biopython. See README.md.')
     missing = sorted(tool for tool in tools if not shutil.which(tool))
     require(not missing, f'Missing tools: {", ".join(missing)}. See README.md.')
-    if 4 in stages or 5 in stages or 6 in stages or (7 in stages and not args.references):
+    if any(step in stages for step in (4, 5, 6, 9)) or (7 in stages and not args.references):
         check_snapshot()
     if 'Rscript' in tools:
         subprocess.run(['Rscript', '-e', 'stopifnot(requireNamespace("ggplot2", quietly=TRUE))'], check=True)
@@ -128,6 +131,12 @@ def main():
                          '--output-dir', args.output_dir / 'hmm_search', '--jobs', args.jobs,
                          '--threads', args.threads, '--min-free-gib', args.min_free_gib,
                          *options, *assemblies, *selected)
+        elif stage == 9:
+            profiling = (reads_out if 6 in stages or (reads_out / 'methods.json').is_file()
+                         else ROOT / 'results/bgc_profiling')
+            python_stage('09_compare_communities.py', '--profiling-dir', profiling,
+                         '--work-dir', args.work_dir / 'community_comparison',
+                         '--output-dir', args.output_dir / 'community_comparison')
 
 
 if __name__ == '__main__':

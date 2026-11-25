@@ -115,3 +115,9 @@ sbatch --output="$experiment/logs/hmm-%j.out" scripts/search_hmm.sbatch "$experi
 ```
 
 Для сопоставления с отдельным заданием стадии 7 добавьте `--nucleotide-measurements /path/to/measurements.tsv`. Кеш и результаты находятся в `work/hmm_search/` и `results/hmm_search/` под каталогом эксперимента. Для восстановления повторите ту же команду. При установке окружения и параллельной обработке заложите место на 12,13 ГБ сборок плюс временные белки.
+
+## Сравнение сообществ
+
+`python3 scripts/run.py --from-stage 9` запускает [отбор и извлечение счётчиков родов](../scripts/09_compare_communities.py), затем [расчёт расстояний и рисунок](../scripts/compare_communities.R). Входы — архив `mfd_profiles` из реестра и полный отчёт этапа 6. При отдельном запуске используется отчёт из `<output-dir>/bgc_profiling/` при наличии `methods.json`; иначе используется сохранённый `results/bgc_profiling/`. При отсутствии архива скрипт скачивает только данные атласа. Достаточно Python, R и ggplot2.
+
+Выходы в `community_comparison/` — одна строка на интересующую пробу в `comparison.tsv`, три пары в `salt_pairs.tsv`, координаты всех показанных проб в `pcoa_points.tsv`, рисунок в PDF и PNG, хеши и параметры в `methods.json`. Временная матрица удаляется после расчёта. [Научный дизайн](research.md#сравнение-с-фоном-местообитания).
