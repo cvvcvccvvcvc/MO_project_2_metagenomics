@@ -1,0 +1,73 @@
+{
+  "project1_commit": "0ca39c0ce77d4a529b32376d731e22e6d9a54df9",
+  "files": {
+    "cyclases.hmm": {
+      "sources": [
+        {
+          "path": "diversity/results/profile_calibration/final.canonical.hmm",
+          "sha256": "7880965a60a965a603ef82f51b2dbfaf8b9eea9cab84e5de56fb84828f227552"
+        },
+        {
+          "path": "diversity/results/profile_calibration/final.noncanonical.hmm",
+          "sha256": "65abe3080d54e2a6e7f4edcd7b3e5408a89104712b9a9018f6f1df82033d2f69"
+        }
+      ],
+      "sha256": "7692e4eced5ea45ec698a181b9c9cbf002f6b590916ac707fdd623d3c1c814a7"
+    },
+    "processing.hmm": {
+      "sources": [
+        {
+          "path": "diversity/data/processed/discovery/diversity_role_domains.hmm",
+          "sha256": "7cf0c2940af2973960bab066aa72dd74f5de39472ad48850065f1c93e858ca11"
+        }
+      ],
+      "sha256": "4da09d99bacd9d98d5c24d4159cc1fd6a6af47ec8598b7e738de28dc16275db5"
+    },
+    "precursors.faa": {
+      "sources": [
+        {
+          "path": "diversity/data/processed/literature/literature_unique_precursors.faa",
+          "sha256": "e1fd9f353550a8e68398917906a71d97cca5d69c765ba0509d57fb9de62c1a7d"
+        },
+        {
+          "path": "diversity/data/processed/literature/literature_precursor_occurrences.tsv",
+          "sha256": "798977bce0ef37086757b0f35590eb603dd81d90a6541fe09ad94ddcab780ad0"
+        }
+      ],
+      "sha256": "f8f1c1736941cbf9301a29a86d3ea4cfccd98589a0665c6b95e49f51f1aeaeee"
+    },
+    "processing_references.faa": {
+      "sha256": "f09744b0007b2124b071c1f3d9514940e010a209bcae4a9fed9df8027c34062e",
+      "sources": [
+        {
+          "path": "diversity/data/processed/discovery/diversity_role_reference.faa",
+          "sha256": "291510dbbbd84b0e0f71f3b9ba585918265ec1bbdf94f2dfa692a407a02234b3"
+        },
+        {
+          "path": "diversity/data/processed/discovery/diversity_role_reference.tsv",
+          "sha256": "daf688cf25af4868f61adab318c8340f5a340db4dd20c7b0a7253ce316ab6446"
+        }
+      ]
+    }
+  },
+  "protocol_source": {
+    "path": "diversity/protocols/diversity_protocol.json",
+    "sha256": "6c48c354c8616b92ab05cb46a4667fd9c0437e2976fd5ef454260cd4caf0343a"
+  },
+  "protocol": {
+    "nomination_sequence_bits": 80,
+    "nomination_domain_bits": 20,
+    "strong_C_sequence_bits": 250,
+    "strong_C_model_coverage": 0.7,
+    "context_flank_bp": 10000,
+    "precursor_min_identity_percent": 50,
+    "precursor_min_alignment_aa": 15,
+    "precursor_min_query_coverage_percent": 60,
+    "precursor_min_subject_coverage_percent": 60,
+    "precursor_blast_evalue_reporting": 10,
+    "role_blast_max_evalue": 0.001,
+    "role_min_identity_percent": 25,
+    "role_min_query_coverage_percent": 50,
+    "role_min_subject_coverage_percent": 50
+  }
+}

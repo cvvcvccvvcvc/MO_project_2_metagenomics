@@ -1,2 +1,4 @@
 # Empty final TSV fields are intentional in source and derived tables.
 data/**/*.tsv -whitespace
+# Preserve HMMER model formatting and snapshot hashes.
+data/08_hmm_search/*.hmm -whitespace

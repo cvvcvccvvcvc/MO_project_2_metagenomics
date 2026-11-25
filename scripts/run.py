@@ -1,6 +1,7 @@
 """Run the published workflow or search a compatible assembly collection."""
 
 import argparse
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import shutil
@@ -15,7 +16,8 @@ SNAPSHOT = ROOT / 'data/04_bgc_profiling'
 STAGES = dict(enumerate(('Select candidate MAGs', 'Verify MAG provenance',
                          'Build the field-sample cohort', 'Verify frozen profiling inputs',
                          'Map short reads', 'Report short-read detection',
-                         'Search and report nucleotide matches in assemblies'), start=1))
+                         'Search and report nucleotide matches in assemblies',
+                         'Search cyclase HMM profiles and evaluate gene neighborhoods'), start=1))
 
 
 def python_stage(script, *args):
@@ -37,25 +39,31 @@ def main():
     parser.add_argument('--through', type=int, choices=STAGES, help='Last stage (default 3, or --from-stage if later)')
     parser.add_argument('--work-dir', type=Path, default=ROOT / '.local', help='Parent of analysis caches')
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'results', help='Parent of result directories')
-    parser.add_argument('--jobs', type=int, default=1, help='Concurrent short-read runs')
+    parser.add_argument('--jobs', type=int, default=1, help='Concurrent short-read runs or HMM assembly workers')
     parser.add_argument('--threads', type=int, default=2, help='Tool threads per run or assembly')
-    parser.add_argument('--sample', action='append', help='Restrict stage 5 or 7 to selected field sample(s)')
+    parser.add_argument('--sample', action='append', help='Restrict an analysis branch to selected field sample(s)')
     parser.add_argument('--partial', action='store_true', help='Allow an incomplete short-read report at stage 6')
     parser.add_argument('--scratch-budget-gib', type=int, help='Short-read staging cap')
     parser.add_argument('--min-free-gib', type=int, default=0, help='Preserve this much filesystem free space')
-    parser.add_argument('--assemblies', type=Path, help='Stage 7 TSV of local assemblies (see README)')
+    parser.add_argument('--assemblies', type=Path, help='Stages 7–8 TSV of local assemblies (see README)')
     parser.add_argument('--references', type=Path, help='Stage 7 directory with reference FASTA and gene TSV')
+    parser.add_argument('--nucleotide-measurements', type=Path, help='Stage 7 measurements.tsv for comparison in stage 8')
     args = parser.parse_args()
     last = args.through if args.through is not None else max(3, args.from_stage)
     first = args.from_stage
     if first > last:
         parser.error('--through must be at or after --from-stage')
-    if (args.assemblies or args.references) and first != 7:
-        parser.error('Custom inputs require --from-stage 7')
+    stages = range(first, last + 1)
+    if args.assemblies and first < 7:
+        parser.error('Custom assemblies require --from-stage 7 or 8')
+    if args.references and first != 7:
+        parser.error('Custom nucleotide references require --from-stage 7')
+    if args.nucleotide_measurements and 8 not in stages:
+        parser.error('--nucleotide-measurements requires stage 8')
     if args.assemblies or args.references:
         if args.work_dir.resolve() == ROOT / '.local' or args.output_dir.resolve() == ROOT / 'results':
             parser.error('Use a separate --work-dir and --output-dir with custom inputs')
-    if args.sample and (not (first <= 5 <= last or first <= 7 <= last) or (first <= 5 and last == 7)):
+    if args.sample and (not any(step in stages for step in (5, 7, 8)) or (5 in stages and last >= 7)):
         parser.error('--sample requires selecting one analysis branch')
     if args.sample and first <= 5 < last and not args.partial:
         parser.error('Use --partial to report a subset of short-read samples')
@@ -64,7 +72,6 @@ def main():
     if args.scratch_budget_gib is not None and args.scratch_budget_gib < 1:
         parser.error('--scratch-budget-gib must be positive')
 
-    stages = range(first, last + 1)
     tools = set()
     if 5 in stages:
         tools.update(('fastp', 'bowtie2', 'bowtie2-build', 'samtools', 'curl'))
@@ -74,6 +81,9 @@ def main():
         tools.update(('blastn', 'makeblastdb', 'gzip'))
         if not args.assemblies:
             tools.add('curl')
+    if 8 in stages:
+        tools.update(('prodigal', 'hmmsearch', 'blastp', 'gzip'))
+        require(find_spec('Bio') is not None, 'Stage 8 requires Biopython. See README.md.')
     missing = sorted(tool for tool in tools if not shutil.which(tool))
     require(not missing, f'Missing tools: {", ".join(missing)}. See README.md.')
     if 4 in stages or 5 in stages or 6 in stages or (7 in stages and not args.references):
@@ -109,6 +119,15 @@ def main():
             python_stage('07_search_contigs.py', '--work-dir', args.work_dir / 'contig_search',
                          '--output-dir', args.output_dir / 'contig_search', '--threads', args.threads,
                          '--min-free-gib', args.min_free_gib, *paths, *selected)
+        elif stage == 8:
+            comparison = args.nucleotide_measurements or args.output_dir / 'contig_search' / 'measurements.tsv'
+            options = (['--nucleotide-measurements', comparison]
+                       if args.nucleotide_measurements or (comparison.is_file() and not args.assemblies) else [])
+            assemblies = ['--assemblies', args.assemblies] if args.assemblies else []
+            python_stage('08_search_hmm.py', '--work-dir', args.work_dir / 'hmm_search',
+                         '--output-dir', args.output_dir / 'hmm_search', '--jobs', args.jobs,
+                         '--threads', args.threads, '--min-free-gib', args.min_free_gib,
+                         *options, *assemblies, *selected)
 
 
 if __name__ == '__main__':

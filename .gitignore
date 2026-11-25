@@ -16,3 +16,4 @@ logs/
 /results/bgc_profiling/partial/
 
 /results/contig_search/
+/results/hmm_search/
