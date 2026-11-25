@@ -4,7 +4,7 @@
 #SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=64
 #SBATCH --mem=32G
 #SBATCH --time=4-00:00:00
 #SBATCH --requeue
@@ -26,11 +26,11 @@ fi
 
 export PATH="$experiment/env/bin:$PATH"
 cpus=${SLURM_CPUS_PER_TASK:-1}
-threads=2
 jobs=$((cpus / 4))
 if (( jobs < 1 )); then jobs=1; fi
-if (( cpus < 3 )); then threads=1; fi
 if (( jobs > 8 )); then jobs=8; fi
+threads=$((cpus / jobs - 1))
+if (( threads < 1 )); then threads=1; fi
 printf 'Job %s on %s, commit %s\n' "$SLURM_JOB_ID" "$(hostname)" "$revision"
 python3 scripts/run.py --from-stage 8 --work-dir "$experiment/work" \
     --output-dir "$experiment/results" --jobs "$jobs" --threads "$threads" --min-free-gib 15 "$@"

@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import ExitStack
 from dataclasses import dataclass
 import fcntl
 import gzip
@@ -43,7 +44,7 @@ def is_gzip(path):
         return stream.read(2) == b'\x1f\x8b'
 
 
-def predict_proteins(assembly, proteins):
+def run_prodigal(assembly, proteins):
     command = ['prodigal', '-p', 'meta', '-q', '-a', proteins, '-o', '/dev/null']
     if is_gzip(assembly):
         with subprocess.Popen(['gzip', '-dc', assembly], stdout=subprocess.PIPE) as stream:
@@ -55,7 +56,43 @@ def predict_proteins(assembly, proteins):
                 raise ValueError(f'Could not decompress {assembly}')
     else:
         subprocess.run([*command, '-i', assembly], check=True)
-    if not proteins.stat().st_size:
+
+
+def split_assembly(assembly, shards):
+    """Distribute complete contigs among independent gzip inputs."""
+    opener = gzip.open(assembly, 'rb') if is_gzip(assembly) else assembly.open('rb')
+    count = 0
+    with opener as source, ExitStack() as files:
+        destinations = [files.enter_context(gzip.open(shard, 'wb', compresslevel=1)) for shard in shards]
+        target = None
+        for line in source:
+            if line.startswith(b'>'):
+                target = destinations[count % len(destinations)]
+                count += 1
+            if target is None:
+                if not line.strip():
+                    continue
+                raise ValueError(f'Expected FASTA header in {assembly}')
+            target.write(line)
+    return shards[:min(count, len(shards))]
+
+
+def predict_proteins(assembly, proteins, workers=1):
+    if workers == 1:
+        run_prodigal(assembly, proteins)
+    else:
+        with TemporaryDirectory(prefix='prodigal-', dir=proteins.parent) as scratch:
+            folder = Path(scratch)
+            shards = split_assembly(assembly, [folder / f'{i}.fna.gz' for i in range(workers)])
+            outputs = [shard.with_suffix('.faa') for shard in shards]
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                for _ in pool.map(run_prodigal, shards, outputs):
+                    pass
+            with proteins.open('wb') as result:
+                for part in outputs:
+                    with part.open('rb') as source:
+                        shutil.copyfileobj(source, result)
+    if not proteins.exists() or not proteins.stat().st_size:
         raise ValueError(f'No proteins predicted from {assembly}')
 
 
@@ -303,7 +340,7 @@ def analyse_sample(field, spec, work, protocol, threads, reserve):
     with TemporaryDirectory(prefix=f'{field}-', dir=work) as sandbox:
         folder = Path(sandbox)
         proteins = folder / 'proteins.faa'
-        predict_proteins(assembly, proteins)
+        predict_proteins(assembly, proteins, threads)
         domains = folder / 'cyclases.domtbl'
         search_hmms(INPUTS / 'cyclases.hmm', proteins, domains, threads,
                     '-T', str(protocol['nomination_sequence_bits']),
