@@ -1,0 +1,45 @@
+{
+  "incomplete": false,
+  "analysed_runs": 351,
+  "planned_samples": 353,
+  "technical_exclusions": [
+    {
+      "field_sample": "MFD09612",
+      "run_accessions": "SRR28061624",
+      "human_reason": "Repeated ENA requests for SRR28061624_2 returned an 802-byte object instead of the 937594685-byte FASTQ in the manifest (Slurm 3497)."
+    },
+    {
+      "field_sample": "MFD09709",
+      "run_accessions": "SRR28061805",
+      "human_reason": "Repeated ENA requests for SRR28061805_1 returned an 802-byte object instead of the 670919360-byte FASTQ in the manifest (Slurm 3497)."
+    }
+  ],
+  "mapping": {
+    "exclude_flags": 2308,
+    "fastp": "paired-end adapter and quality filtering with tool defaults",
+    "inputs": {
+      "fastq_manifest": "2d1d120f202a4264585a6b5e4d1992e440335c47493d56ce2242ba6affb2751f",
+      "features": "2775b8e6caebac88538292c0e21a24194b85c94a1f37cbf374944830805df767",
+      "references": "e80711df7e0fdb942c85c86587c2efd9946065b66ddbc9b3e34fa4c5fd4239bc"
+    },
+    "mapping": [
+      "--very-sensitive",
+      "--no-unal"
+    ],
+    "min_mapq": 20,
+    "profiling_code_sha256": "ddb572a351bb25ebe39b64e52c0e5da4b8ea1adf6c119932077bfb2025f8a1fe",
+    "versions": {
+      "bowtie2": "2.5.5",
+      "fastp": "fastp 1.4.0",
+      "samtools": "samtools 1.23.1"
+    }
+  },
+  "detection": {
+    "min_gene_breadth": 0.5,
+    "fraction_of_genes_strictly_greater_than": 0.5,
+    "required_roles": [
+      "A",
+      "C"
+    ]
+  }
+}

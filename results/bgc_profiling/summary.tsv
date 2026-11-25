@@ -1,0 +1,17 @@
+habitat	reference	source_habitat	source_sample	source_status	detected	analysed	total	percent	mean_rpkm
+Bog woodland	MGYG000496660	Bog woodland	MFD04540	unresolved	0	58	58	0.0	0.0039687373472824215
+Bog woodland	MGYG000494716	Calcareous grassland	MFD05454		0	58	58	0.0	0.0
+Bog woodland	MGYG000496786	Atlantic salt meadows	MFD05442		0	58	58	0.0	0.0
+Bog woodland	MGYG000499131	Wooded dunes	MFD04434		0	58	58	0.0	0.004169880410186539
+Calcareous grassland	MGYG000496660	Bog woodland	MFD04540		0	155	155	0.0	0.0
+Calcareous grassland	MGYG000494716	Calcareous grassland	MFD05454	unresolved	0	155	155	0.0	0.0012876747398173067
+Calcareous grassland	MGYG000496786	Atlantic salt meadows	MFD05442		0	155	155	0.0	0.0
+Calcareous grassland	MGYG000499131	Wooded dunes	MFD04434		0	155	155	0.0	0.0
+Atlantic salt meadows	MGYG000496660	Bog woodland	MFD04540		0	111	111	0.0	0.0
+Atlantic salt meadows	MGYG000494716	Calcareous grassland	MFD05454		0	111	111	0.0	0.0
+Atlantic salt meadows	MGYG000496786	Atlantic salt meadows	MFD05442	unresolved	2	111	111	1.8018018018018018	0.048033302525219694
+Atlantic salt meadows	MGYG000499131	Wooded dunes	MFD04434		0	111	111	0.0	0.0
+Wooded dunes	MGYG000496660	Bog woodland	MFD04540		0	27	27	0.0	0.0
+Wooded dunes	MGYG000494716	Calcareous grassland	MFD05454		0	27	27	0.0	0.0
+Wooded dunes	MGYG000496786	Atlantic salt meadows	MFD05442		0	27	27	0.0	0.0
+Wooded dunes	MGYG000499131	Wooded dunes	MFD04434	unresolved	0	27	27	0.0	0.004585973455468736
