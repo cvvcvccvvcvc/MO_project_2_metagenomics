@@ -11,7 +11,7 @@ import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from common import ROOT, read_table, require
+from common import ROOT, profiling_cohort, read_table, require
 
 GIB = 1024 ** 3
 RANGE_SIZE = 128 * 1024 ** 2
@@ -97,6 +97,7 @@ def main():
     work = args.work_dir.resolve()
     require((work / 'configuration.json').is_file(), 'Point --work-dir to a previously started profiling run')
     scratch = work / 'scratch'
+    cohort, _ = profiling_cohort()
     manifest = read_table(ROOT / 'data/04_bgc_profiling/fastq_manifest.tsv')
     with (work / 'run.lock').open('a') as lock:
         try:
@@ -106,7 +107,7 @@ def main():
         pending = []
         for spec in manifest:
             run, mate = spec['run'], spec['mate']
-            if not (work / 'runs' / f'{run}.json').exists():
+            if spec['field_sample'] in cohort and not (work / 'runs' / f'{run}.json').exists():
                 require(spec['url'].startswith('https://ftp.sra.ebi.ac.uk/vol1/fastq/'),
                         'Unexpected FASTQ endpoint in manifest')
                 pending.append((spec, scratch / run / f'{run}_{mate}.fastq.gz'))

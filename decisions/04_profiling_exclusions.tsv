@@ -1,0 +1,3 @@
+field_sample	run_accessions	human_reason
+MFD09612	SRR28061624	Repeated ENA requests for SRR28061624_2 returned an 802-byte object instead of the 937594685-byte FASTQ in the manifest (Slurm 3497).
+MFD09709	SRR28061805	Repeated ENA requests for SRR28061805_1 returned an 802-byte object instead of the 670919360-byte FASTQ in the manifest (Slurm 3497).

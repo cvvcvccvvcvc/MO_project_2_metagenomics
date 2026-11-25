@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from common import ROOT, read_table, require, unique_by, write_table
+from common import ROOT, profiling_cohort, read_table, require, unique_by, write_table
 
 
 INPUTS = ROOT / 'data/04_bgc_profiling'
@@ -79,7 +79,7 @@ def main():
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'results/bgc_profiling')
     parser.add_argument('--partial', action='store_true', help='Allow an explicitly labelled progress report')
     args = parser.parse_args()
-    cohort = unique_by(read_table(ROOT / 'data/03_cohort_selection/samples.tsv'), 'field_sample')
+    cohort, exclusions = profiling_cohort()
     references = unique_by(read_table(INPUTS / 'reference_sources.tsv'), 'reference')
     genes = defaultdict(list)
     for row in read_table(INPUTS / 'reference_genes.tsv'):
@@ -111,7 +111,8 @@ def main():
         matrix.setdefault(row['habitat'], {'habitat': row['habitat']})[row['source_sample']] = cell
     write_table(output / 'matrix.tsv', matrix.values(), list(next(iter(matrix.values()))))
     (output / 'methods.json').write_text(json.dumps(dict(
-        incomplete=partial, analysed_runs=len(records), mapping=configuration,
+        incomplete=partial, analysed_runs=len(records), planned_samples=len(cohort) + len(exclusions),
+        technical_exclusions=list(exclusions.values()), mapping=configuration,
         detection=dict(min_gene_breadth=MIN_GENE_BREADTH, fraction_of_genes_strictly_greater_than=0.5,
                        required_roles=['A', 'C']),
     ), indent=2) + '\n')

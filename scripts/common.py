@@ -67,3 +67,13 @@ def source(source_id, registry):
 
 def stage_sources(stage, registry):
     return {key: source(key, registry) for key, spec in registry.items() if spec['stage'] == stage}
+
+
+def profiling_cohort():
+    """Apply the recorded technical exclusions to short-read profiling only."""
+    cohort = unique_by(read_table(ROOT / 'data/03_cohort_selection/samples.tsv'), 'field_sample')
+    exclusions = unique_by(read_table(ROOT / 'decisions/04_profiling_exclusions.tsv'), 'field_sample')
+    for field, row in exclusions.items():
+        require(field in cohort and row['run_accessions'] == cohort[field]['run_accessions']
+                and row['human_reason'].strip(), f'Invalid technical exclusion for {field}')
+    return {field: sample for field, sample in cohort.items() if field not in exclusions}, exclusions

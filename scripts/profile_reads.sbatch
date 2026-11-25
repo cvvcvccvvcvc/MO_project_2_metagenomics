@@ -32,8 +32,6 @@ printf 'Job %s on %s, commit %s\n' "$SLURM_JOB_ID" "$(hostname)" "$revision"
 if [[ ${3:-} == --recover-fastq-http ]]; then
     python3 scripts/recover_fastq.py --work-dir "$experiment/profiling" --http
 fi
-python3 scripts/05_profile_reads.py --jobs 8 --threads 2 \
-    --work-dir "$experiment/profiling" --scratch-budget-gib 48 --min-free-gib 15
-python3 scripts/06_summarize_profiles.py --work-dir "$experiment/profiling" \
-    --output-dir "$experiment/results"
-Rscript scripts/plot_prevalence.R "$experiment/results"
+python3 scripts/run.py --from-stage 5 --through 6 --jobs 8 --threads 2 \
+    --work-dir "$experiment" --output-dir "$experiment/results" \
+    --scratch-budget-gib 48 --min-free-gib 15

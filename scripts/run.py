@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 
-from common import ROOT, require, sha256
+from common import ROOT, profiling_cohort, require, sha256
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -83,7 +83,12 @@ def main():
 
     reads_work = args.work_dir / 'profiling'
     reads_out = args.output_dir / 'bgc_profiling'
-    selected = [argument for field in args.sample or [] for argument in ('--sample', field)]
+    fields = args.sample or []
+    selected = [argument for field in fields for argument in ('--sample', field)]
+    if 5 in stages:
+        cohort, _ = profiling_cohort()
+        require(set(fields) <= cohort.keys(), 'Selected sample is outside the short-read profiling cohort')
+        read_selection = [argument for field in fields or cohort for argument in ('--sample', field)]
     for stage in stages:
         print(f'[{stage}] {STAGES[stage]}', flush=True)
         if stage in (1, 2, 3):
@@ -92,7 +97,7 @@ def main():
         elif stage == 5:
             budget = ['--scratch-budget-gib', args.scratch_budget_gib] if args.scratch_budget_gib else []
             python_stage('05_profile_reads.py', '--work-dir', reads_work, '--jobs', args.jobs,
-                         '--threads', args.threads, '--min-free-gib', args.min_free_gib, *budget, *selected)
+                         '--threads', args.threads, '--min-free-gib', args.min_free_gib, *budget, *read_selection)
         elif stage == 6:
             python_stage('06_summarize_profiles.py', '--work-dir', reads_work, '--output-dir', reads_out,
                          *(['--partial'] if args.partial else []))
