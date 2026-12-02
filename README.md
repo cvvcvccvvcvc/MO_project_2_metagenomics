@@ -1,62 +1,62 @@
-# Лариоцидиноподобные кластеры в метагеномах Microflora Danica
+# Lariocidin-like gene clusters in Microflora Danica metagenomes
 
-Мы проверяем, в каких почвенных пробах находятся четыре кандидатных биосинтетических кластера (BGC). Для коротких чтений считаем картирование и покрытие. Для длинночтенных сборок проверяем, восстановился ли локус на одном контиге. [Дизайн и ограничения](docs/research.md).
+We screened soil metagenomes for four candidate lariocidin-like biosynthetic gene clusters (BGCs). We mapped short reads, searched long-read assembly contigs with nucleotide alignments and profile HMMs, and compared the microbial communities of focal samples with their habitat backgrounds. [Study design and limitations](docs/research.md).
 
-## Воспроизвести анализ атласа
+## Reproduce the atlas analysis
 
-Из корня клонированного репозитория создайте окружение с указанными версиями инструментов.
+Create the pinned environment from the root of the cloned repository.
 
 ```bash
 micromamba create --strict-channel-priority -f environment.yml
 micromamba run -n mo-metagenomics python scripts/run.py --help
 ```
 
-| Этапы | Входы и где их взять | Результат |
+| Stages | Inputs and how to obtain them | Outputs |
 |---|---|---|
-| 1–3. Отбор MAG и проб | Снимок каталога в `data/00_project1_snapshot/` и решения в `decisions/` входят в Git. Скрипты сами получают недостающие источники из [реестра](config/sources.tsv) по закреплённым URL и проверяют SHA-256. | `data/01_candidates/`–`data/03_cohort_selection/`, включая 353 полевые пробы |
-| 4–6. Картирование коротких чтений | Эталоны, координаты генов и [манифест FASTQ](data/04_bgc_profiling/fastq_manifest.tsv) входят в Git. Этап 4 проверяет снимок. Этап 5 сам скачивает пары FASTQ из ENA, проверяет размер и MD5 и освобождает место по мере обработки. Полный объём загрузки 771 ГБ. | `results/bgc_profiling/` |
-| 7. Нуклеотидный поиск в сборках | Те же эталоны и [15 записей ENA](data/07_contig_search/ena_assemblies.tsv) входят в Git. Скрипт связывает записи с полевыми пробами и скачивает исходные FASTA из ENA по одной, проверяя размер и MD5. Полный объём загрузки 12,13 ГБ. | `results/contig_search/` |
-| 8. HMM-поиск по сборкам | Те же FASTA и [снимок моделей и прекурсоров](data/08_hmm_search/manifest.json) из проекта 1. Скрипт проверяет контрольные суммы и при необходимости скачивает сборки из ENA. | `results/hmm_search/` |
-| 9. Сравнение сообществ | Завершённые результаты картирования и опубликованные счётчики родов, которые скрипт читает из закреплённого архива атласа. | `results/community_comparison/` |
+| 1–3. Select MAGs and samples | Git includes the catalogue snapshot in `data/00_project1_snapshot/` and the decisions in `decisions/`. The scripts download missing inputs from the pinned URLs in the [source registry](config/sources.tsv) and verify SHA-256 checksums. | `data/01_candidates/` through `data/03_cohort_selection/`, including 353 field samples |
+| 4–6. Map short reads | Git includes the references, gene coordinates, and [FASTQ manifest](data/04_bgc_profiling/fastq_manifest.tsv). Stage 4 verifies the snapshot. Stage 5 downloads paired FASTQ files from ENA, verifies sizes and MD5 checksums, and frees disk space as it processes samples. The total download is 771 GB. | `results/bgc_profiling/` |
+| 7. Search assemblies with nucleotide alignments | Git includes the same references and [15 ENA records](data/07_contig_search/ena_assemblies.tsv). The script links records to field samples, downloads one source FASTA file at a time from ENA, and verifies its size and MD5 checksum. The total download is 12.13 GB. | `results/contig_search/` |
+| 8. Search assemblies with profile HMMs | This stage uses the same FASTA files and a [snapshot of models and precursors](data/08_hmm_search/manifest.json) from project 1. The script verifies checksums and downloads assemblies from ENA as needed. | `results/hmm_search/` |
+| 9. Compare communities | This stage uses the completed mapping report and published genus counts from a pinned atlas archive. | `results/community_comparison/` |
 
-Для полного запуска используйте:
+Run the full workflow with:
 
 ```bash
 micromamba run -n mo-metagenomics python scripts/run.py --through 9 \
   --scratch-budget-gib 48 --min-free-gib 15
 ```
 
-Обычный `python scripts/run.py` выполняет этапы 1–3. Чтобы запустить только картирование и отчёт, укажите `--from-stage 5 --through 6`. Поиск в сборках можно запускать независимо:
+By default, `python scripts/run.py` runs stages 1–3. Use `--from-stage 5 --through 6` for mapping and reporting alone. The assembly search can run independently.
 
 ```bash
 micromamba run -n mo-metagenomics python scripts/run.py --from-stage 7
 ```
 
-Добавьте `--sample MFD04434` для проверки одной сборки. Сводка неполного запуска будет в `results/contig_search/partial/`. Повтор той же команды продолжает работу по кешу в `.local/`. Для большого запуска используйте параметры `--work-dir` и `--output-dir`. На Slurm выполните команды из [инструкции запуска](docs/workflow.md#поиск-в-сборках-на-slurm).
+Add `--sample MFD04434` to check one assembly. The partial report goes to `results/contig_search/partial/`. Repeat the same command to resume from the cache in `.local/`. Use `--work-dir` and `--output-dir` for larger runs. See the [Slurm commands](docs/workflow.md#assembly-search-on-slurm) for cluster runs.
 
-Для каждого анализа `measurements.tsv` содержит результаты по парам «проба × эталон», `matrix.tsv` — сводную таблицу, `summary.tsv` — данные для рисунка, `methods.json` — версии, параметры и сведения о входах. Рисунки лежат рядом с таблицами.
+The mapping and nucleotide search reports include `measurements.tsv` for each sample–reference pair, `matrix.tsv` for the summary table, `summary.tsv` for the figure data, and `methods.json` for tool versions, parameters, and inputs. Figures are saved alongside the tables.
 
-При картировании и построении итогового отчёта применяются [технические исключения](decisions/04_profiling_exclusions.tsv). Знаменатель каждой среды учитывает обработанные пробы.
+Mapping and reporting apply the [technical exclusions](decisions/04_profiling_exclusions.tsv). Each habitat denominator counts the samples that were processed.
 
-Чтобы выполнить только поиск HMM по 15 сборкам, используйте:
+Run the HMM search on the 15 assemblies with:
 
 ```bash
 micromamba run -n mo-metagenomics python scripts/run.py --from-stage 8 --jobs 4
 ```
 
-Опциональный параметр `--nucleotide-measurements` принимает `measurements.tsv` из этапа 7 для сравнения по координатам. Сводки этапа 8 — `cyclases.tsv`, `samples.tsv`, `habitats.tsv` и `methods.json`. [Запуск HMM на Slurm](docs/workflow.md#hmm-поиск-по-сборкам).
+The optional `--nucleotide-measurements` argument accepts `measurements.tsv` from stage 7 for a coordinate-based comparison. Stage 8 writes `cyclases.tsv`, `samples.tsv`, `habitats.tsv`, and `methods.json`. [Run the HMM search on Slurm](docs/workflow.md#profile-hmm-search-in-assemblies).
 
-Финальное сравнение сообществ можно воспроизвести по сохранённому картированию без FASTQ:
+You can reproduce the community comparison from the saved mapping report without downloading FASTQ files.
 
 ```bash
 micromamba run -n mo-metagenomics python scripts/run.py --from-stage 9
 ```
 
-Результаты — `comparison.tsv`, `salt_pairs.tsv` и `community_pcoa.pdf`. [Методы и форматы](docs/workflow.md#сравнение-сообществ).
+Outputs include `comparison.tsv`, `salt_pairs.tsv`, and `community_pcoa.pdf`. [Methods and formats](docs/workflow.md#community-comparison).
 
-## Поиск в своих сборках
+## Search your own assemblies
 
-Подготовьте по одному FASTA с контигами на пробу. Поддерживаются обычные и gzip-сжатые файлы с уникальными ID контигов внутри файла. Создайте TSV с четырьмя колонками. Относительные пути отсчитываются от самого TSV.
+Prepare one contig FASTA file per sample. The workflow accepts uncompressed and gzip-compressed files with unique contig IDs within each file. Create a TSV with four columns and resolve relative paths from the TSV's directory.
 
 ```tsv
 field_sample	habitat	assembly	path
@@ -69,10 +69,10 @@ micromamba run -n mo-metagenomics python scripts/run.py --from-stage 7 \
   --assemblies /path/to/assemblies.tsv --work-dir .local/custom --output-dir .local/custom-results
 ```
 
-Команда проверит четыре эталона атласа в ваших сборках. С тем же манифестом можно указать `--from-stage 8` для поиска HMM. Для собственных эталонов добавьте `--references /path/to/references`. В этом каталоге нужны:
+This command searches your assemblies for the four atlas references. Use the same manifest with `--from-stage 8` for the HMM search. To supply your own references for stage 7, add `--references /path/to/references`. Include these files in that directory.
 
-- `references.fna` с уникальными ID нуклеотидных последовательностей BGC. Первое слово в заголовке — ID без символа `|`.
-- `reference_genes.tsv` с колонками `reference`, `role`, `start`, `end`. Координаты относительно последовательности BGC, с нуля и без включения конца. Для каждого эталона укажите роли `A` и `C` и остальные гены, входящие в проверяемую архитектуру. Каждой роли соответствует одна строка на эталон.
-- По желанию `reference_sources.tsv` с колонками `reference`, `field_sample`, `habitat` для отметки исходной находки.
+- `references.fna` contains the nucleotide sequences of the BGCs. Use a unique ID as the first word of each FASTA header and omit `|` from IDs.
+- `reference_genes.tsv` has the columns `reference`, `role`, `start`, and `end`. Use zero-based, end-exclusive coordinates relative to the BGC sequence. Include the roles `A` and `C` and any other genes in the architecture being tested. Use one row per role per reference.
+- Optional `reference_sources.tsv` has the columns `reference`, `field_sample`, and `habitat` to identify a reference's source sample.
 
-[Форматы и воспроизводимость по этапам](docs/workflow.md) · [Ограничения интерпретации](docs/research.md)
+[Stage inputs, outputs, and commands](docs/workflow.md) · [Interpretation and limitations](docs/research.md)

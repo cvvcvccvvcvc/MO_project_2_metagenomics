@@ -1,29 +1,29 @@
-# Проект 2 · Метагеномика
+# Project 2 · Metagenomics
 
-Изучаем экологию кандидатных носителей лариоцидиноподобных BGC. Проект 1 завершён. Работаем в этом репозитории с зафиксированным снимком его diversity-каталога. HGT-статусы для анализа не нужны.
+This project studies the ecology of samples carrying candidate lariocidin-like biosynthetic gene clusters (BGCs). Project 1 is complete. Use the frozen snapshot of its diversity catalogue in this repository. The analysis uses the catalogue without its horizontal gene transfer classifications.
 
-## Выбор метода
+## Choosing a method
 
-Ищите первичную работу с близким вопросом, материалом и единицей наблюдения. В [research.md](docs/research.md) укажите, какой шаг воспроизводим, ссылку на методы, а для отступления — причину и способ проверки. При переносе порогов на новые кластеры оцените чувствительность и специфичность, в том числе для различающихся архитектур. Отличайте обнаружение ДНК от подтверждения продукции антибиотика. Пробам с недостаточной глубиной оставляйте неопределённый статус.
+Find a primary study with a comparable question, sample material, and unit of observation. In [research.md](docs/research.md), link to its methods and describe which step you are reproducing. Explain any departure and how to verify it. When applying existing thresholds to new clusters, assess sensitivity and specificity across cluster architectures. Treat DNA detection and evidence of antibiotic production as distinct findings. Use an indeterminate status when sequencing depth is insufficient.
 
-## С чего начать
+## Where to start
 
-| Задача | Где работать | Проверка |
+| Task | Where to work | Check |
 |---|---|---|
-| Научный вопрос или выбор сравнения | [Задание](docs/assignment.md), [дизайн и статьи](docs/research.md) | Сверить популяцию проб, единицу сравнения и ограничения с первоисточником |
-| Отбор кандидатов из снимка | [Этап 1](scripts/01_candidates.py), [манифест снимка](data/00_project1_snapshot/manifest.json) | `python3 scripts/run.py --through 1` |
-| Происхождение MAG | [Этап 2](scripts/02_verified_mags.py), [решения по геномам](decisions/02_genome_review.tsv) | `python3 scripts/run.py --through 2` |
-| Выбор проб исследования | [Этап 3](scripts/03_cohort_selection.py), [решения по выборке](decisions/03_study_selection.tsv) | `python3 scripts/run.py` |
-| Картирование коротких чтений | [Запуск и форматы](docs/workflow.md#картирование-и-отчёт), [правило обнаружения](docs/research.md) | Одна проба и промежуточная сводка |
-| Поиск по контигам | [Этап 7](scripts/07_search_contigs.py), [форматы входов](README.md#поиск-в-своих-сборках) | Исходный локус и разорванное совпадение |
-| HMM-поиск в сборках | [Этап 8](scripts/08_search_hmm.py), [снимок профилей](data/08_hmm_search/manifest.json) | Исходные циклазные локусы и статус соседних генов |
-| Сравнение сообществ | [Этап 9](scripts/09_compare_communities.py), [дизайн](docs/research.md#сравнение-с-фоном-местообитания) | Шесть отмеченных проб, три солончаковые пары, четыре панели |
+| Research question or comparison | [Assignment](docs/assignment.md), [design and references](docs/research.md) | Check the sample population, unit of comparison, and limitations against the primary source |
+| Select candidates from the snapshot | [Stage 1](scripts/01_candidates.py), [snapshot manifest](data/00_project1_snapshot/manifest.json) | `python3 scripts/run.py --through 1` |
+| Verify MAG provenance | [Stage 2](scripts/02_verified_mags.py), [genome review decisions](decisions/02_genome_review.tsv) | `python3 scripts/run.py --through 2` |
+| Select study samples | [Stage 3](scripts/03_cohort_selection.py), [study selection decisions](decisions/03_study_selection.tsv) | `python3 scripts/run.py` |
+| Map short reads | [Commands and formats](docs/workflow.md#mapping-and-reporting), [detection rule](docs/research.md#short-reads) | Run one sample and generate a partial report |
+| Search contigs | [Stage 7](scripts/07_search_contigs.py), [input formats](README.md#search-your-own-assemblies) | Check one source locus and one fragmented match |
+| Search assemblies with HMMs | [Stage 8](scripts/08_search_hmm.py), [profile snapshot](data/08_hmm_search/manifest.json) | Check the source cyclase loci and their neighbouring genes |
+| Compare communities | [Stage 9](scripts/09_compare_communities.py), [design](docs/research.md#comparison-with-habitat-backgrounds) | Check six focal samples, three salt meadow pairs, and four panels |
 
-## Данные и код
+## Data and code
 
-- [run.py](scripts/run.py) — вход для воспроизведения анализа. При добавлении этапа в одном изменении обновите его, [README.md](README.md) и при необходимости окружение и запуск Slurm. Укажите, что уже в Git, что скачивается или готовится отдельно, форматы и расположение входов и выходов. Проверяйте команды из README с чистого checkout.
-- Для кода и структуры применяйте `engineer-change`. Контракты этапов описаны в [workflow.md](docs/workflow.md). Для подключения, очереди и квот см. [доступ к Slurm](docs/workflow.md#доступ-к-slurm).
-- Новую версию исходного каталога оформляйте отдельным снимком. Внешний файл регистрируйте один раз с URL, версией или датой и контрольной суммой в [реестре источников](config/sources.tsv). Храните устойчивые идентификаторы MAG, полевой пробы, BioSample, run и BioProject. Считайте биологические повторы по дизайну полевого отбора.
-- Решения с основаниями храните в `decisions/`. Выходные таблицы в `data/01_…`–`data/03_…` пересоздавайте скриптами. Сохраняйте параметры, версии инструментов и причины исключения. Крупные загрузки, временные файлы, окружения и секреты оставляйте вне Git.
-- Делайте минимальное законченное изменение. Держите правила отбора в скрипте соответствующего этапа, общие операции ввода-вывода — в [common.py](scripts/common.py). При несовпадении схемы, ключей, хеша или неполном решении завершайте выполнение с указанием проблемной записи. Оптимизируйте после измерения на характерных данных.
-- После изменения кода запустите проверку затронутого этапа. При изменении связей между этапами проверьте полный запуск. При изменении выборки объясните добавленные и исключённые пробы. Актуализируйте затронутую документацию по `agent-project-documentation`, проверьте diff и фиксируйте только относящиеся к задаче файлы одним атомарным коммитом на логическое изменение.
+- [run.py](scripts/run.py) is the workflow entry point. When adding a stage, update it, [README.md](README.md), and, where needed, the environment and Slurm scripts in the same change. Document which inputs come with the repository, which must be downloaded or prepared, and where each stage reads and writes its files. Verify the README commands from a clean checkout.
+- Use `engineer-change` for code and structure. See [workflow.md](docs/workflow.md) for stage inputs and outputs, and [Slurm access](docs/workflow.md#slurm-access) for login, queue, and quota details.
+- Save each new version of the source catalogue as its own snapshot. Register each external file once in the [source registry](config/sources.tsv) with its URL, version or date, and checksum. Preserve stable MAG, field sample, BioSample, run, and BioProject IDs. Use the field sampling design to identify biological replicates.
+- Record decisions and their rationale in `decisions/`. Regenerate tables under `data/01_…` through `data/03_…` with the workflow. Preserve parameters, tool versions, and exclusion reasons. Keep large downloads, temporary files, environments, and credentials outside Git.
+- Keep each change small and complete. Put selection rules in the relevant stage script and shared I/O in [common.py](scripts/common.py). Stop on a schema, key, or checksum mismatch or an incomplete decision, and identify the affected record. Measure performance on representative data before optimising.
+- Run the check for each stage you change. Run the full workflow if you change how stages connect. Explain additions and exclusions when changing the cohort. Update the affected documentation using `agent-project-documentation`, review the diff, and commit only the relevant files in one atomic commit per logical change.

@@ -1,6 +1,6 @@
-# Задание преподавателя: проект 2
+# Instructor assignment for project 2
 
-Источник — сообщение преподавателя, переданное пользователем в чате при открытии проекта. Дата исходного сообщения не указана. Формулировка ниже сохранена дословно; рабочая интерпретация принадлежит [исследовательскому плану](research.md).
+The instructor's message was shared in the project chat without a date. The original wording appears below. See the [research plan](research.md) for how we interpreted the assignment.
 
 ```text
 Lariocidin story: continue
