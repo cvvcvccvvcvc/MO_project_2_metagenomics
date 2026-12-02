@@ -1,9 +1,9 @@
 genome_id	decision	project_id	sample_type	reviewed_on	reason
-MGYG000503636	exclude			2026-11-18	Одна исходная WGS-проба. SMAG ошибочно описывает среду как Wetland; первичный образец — лесная почва. ENA для MAG-BioSample вернул 404; связь восстановлена через NCBI.
-MGYG000496660	include	P08_1	Soil	2026-11-18	Microflora Danica: опубликованы MAG, короткие чтения тех же полевых проб, профили сообществ и сопоставимые пробы подпроекта P08_1.
-MGYG000494716	include	P08_1	Soil	2026-11-18	Microflora Danica: опубликованы MAG, короткие чтения тех же полевых проб, профили сообществ и сопоставимые пробы подпроекта P08_1.
-MGYG000496786	include	P08_1	Soil	2026-11-18	Microflora Danica: опубликованы MAG, короткие чтения тех же полевых проб, профили сообществ и сопоставимые пробы подпроекта P08_1.
-MGYG000499131	include	P08_1	Soil	2026-11-18	Microflora Danica: опубликованы MAG, короткие чтения тех же полевых проб, профили сообществ и сопоставимые пробы подпроекта P08_1.
-MGYG000507692	exclude			2026-11-18	Одна исходная WGS-проба; метаданные описывают экспериментальный микрокосм, а не полевую почвенную когорту.
-MGYG000504863	exclude			2026-11-18	110 runs в проекте, но только две WGS-пробы; вторая SAMN06859935 / SRR13115018. Остальные — ампликоны. Недостаточно для убедительного сравнения групп.
-MGYG000478502	exclude			2026-11-18	Одна культура водоросли с бактериями. Девять runs: семь PacBio WGS, один Illumina WGS, один RNA-seq. Это не девять биологических проб.
+MGYG000503636	exclude			2026-11-18	One source WGS sample. SMAG incorrectly labels the habitat as Wetland. The primary sample is forest soil. ENA returned 404 for the MAG BioSample, and the link was resolved through NCBI.
+MGYG000496660	include	P08_1	Soil	2026-11-18	Microflora Danica provides published MAGs, short reads from the same field samples, community profiles, and comparable samples from subproject P08_1.
+MGYG000494716	include	P08_1	Soil	2026-11-18	Microflora Danica provides published MAGs, short reads from the same field samples, community profiles, and comparable samples from subproject P08_1.
+MGYG000496786	include	P08_1	Soil	2026-11-18	Microflora Danica provides published MAGs, short reads from the same field samples, community profiles, and comparable samples from subproject P08_1.
+MGYG000499131	include	P08_1	Soil	2026-11-18	Microflora Danica provides published MAGs, short reads from the same field samples, community profiles, and comparable samples from subproject P08_1.
+MGYG000507692	exclude			2026-11-18	One source WGS sample from an experimental microcosm, according to the metadata.
+MGYG000504863	exclude			2026-11-18	The project has 110 runs and only two WGS samples. The second is SAMN06859935 / SRR13115018. The remaining runs use amplicon sequencing. Two WGS samples are insufficient for a reliable group comparison.
+MGYG000478502	exclude			2026-11-18	One algal culture with associated bacteria. Its nine runs comprise seven PacBio WGS runs, one Illumina WGS run, and one RNA-seq run. They represent one biological sample.
